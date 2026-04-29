@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPRINT - Sistem Percepatan Respons Tindak Lanjut</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --hijau:#0f5132;--hijau2:#17643f;--emas:#d6a83c;--emas2:#f7e5aa;
+      --bg:#f7fbf8;--putih:#fff;--teks:#1f2937;--abu:#64748b;--garis:#d8eadf;
+      --bayang:0 18px 45px rgba(15,81,50,.13);--radius:24px
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--teks);background:
+      radial-gradient(circle at top left,rgba(214,168,60,.20),transparent 28rem),
+      radial-gradient(circle at bottom right,rgba(15,81,50,.13),transparent 28rem),var(--bg)}
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1140px,calc(100% - 32px));margin:auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.90);backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,81,50,.12)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 25px rgba(15,81,50,.18);border:1px solid rgba(15,81,50,.14);padding:6px}
+    .logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .brand strong{display:block;color:var(--hijau);font-size:1.08rem;letter-spacing:.02em}
+    .brand span{display:block;color:var(--abu);font-size:.78rem;margin-top:2px}
+    .menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .menu a{font-weight:800;color:#244034;font-size:.88rem;padding:10px 13px;border-radius:999px}
+    .menu a:hover{background:#edf7f0;color:var(--hijau)}
+    .hero{padding:52px 0 28px;display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:stretch}
+    .panel{background:rgba(255,255,255,.92);border:1px solid rgba(15,81,50,.12);border-radius:32px;box-shadow:var(--bayang);overflow:hidden}
+    .hero-main{padding:clamp(26px,5vw,48px);position:relative}
+    .hero-main:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(214,168,60,.18);right:-110px;bottom:-130px}
+    .badge{display:inline-flex;align-items:center;gap:9px;background:#eef8f1;color:var(--hijau);border:1px solid #d5eadc;border-radius:999px;padding:9px 13px;font-weight:900;font-size:.84rem;margin-bottom:18px}
+    .badge:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--emas)}
+    h1{color:var(--hijau);font-size:clamp(2.5rem,6vw,5rem);line-height:.9;letter-spacing:-.06em;margin-bottom:16px}
+    .desc{font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.55;color:#2e4a3b;max-width:650px;position:relative;z-index:1}
+    .nilai{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px;position:relative;z-index:1}
+    .nilai span{text-align:center;border:1px solid #efdbad;background:linear-gradient(180deg,#fff8e6,#fff);color:#765817;border-radius:15px;padding:12px 7px;font-weight:950;font-size:.78rem;letter-spacing:.06em}
+    .akses{background:linear-gradient(145deg,var(--hijau),#1f7a4d);color:white;padding:28px;position:relative}
+    .akses:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.10);right:-90px;top:-80px}
+    .akses h2{font-size:1.7rem;margin-bottom:18px;position:relative;z-index:1}
+    .akses-grid{display:grid;gap:12px;position:relative;z-index:1}
+    .akses a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:17px 18px;font-weight:950}
+    .akses a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+    section{padding:28px 0}
+    .judul{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+    .judul h2{color:var(--hijau);font-size:clamp(1.55rem,3vw,2.3rem);letter-spacing:-.04em}
+    .mini{color:var(--abu);font-weight:800;font-size:.9rem}
+    .dashboard{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px}
+    .card{background:rgba(255,255,255,.94);border:1px solid rgba(15,81,50,.12);border-radius:var(--radius);box-shadow:0 14px 35px rgba(15,81,50,.08);overflow:hidden}
+    .kiri{padding:22px;display:grid;gap:14px;align-content:start}
+    .metric{background:#f3faf5;border:1px solid var(--garis);border-radius:18px;padding:18px}
+    .metric label{display:block;color:var(--abu);font-size:.78rem;font-weight:950;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+    .metric strong{display:block;color:var(--hijau);font-size:2.35rem;line-height:1}
+    .opd-list{display:grid;gap:12px}
+    .opd{padding:16px;border:1px solid var(--garis);border-radius:18px;background:white}
+    .opd-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+    .opd-name{font-weight:950;color:#183e2b;line-height:1.25}
+    .opd-pct{font-weight:950;color:var(--hijau);white-space:nowrap}
+    .bar{height:12px;border-radius:999px;background:#e9f4ed;overflow:hidden}
+    .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emas),var(--hijau2));width:0%;transition:.6s}
+    .chart{padding:22px;min-height:380px;display:grid;place-items:center}
+    #progressChart{max-height:350px}
+    .loading,.error{text-align:center;padding:22px;line-height:1.55;color:var(--abu)}
+    .error{color:#a32018;background:#fff1f0;border:1px solid #ffd6d1;border-radius:18px}
+    .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tool{padding:22px;min-height:185px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+    .tool:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(15,81,50,.12)}
+    .ikon{width:52px;height:52px;border-radius:17px;background:#eef8f1;display:grid;place-items:center;color:var(--hijau);font-size:1.65rem;margin-bottom:16px}
+    .tool h3{color:var(--hijau);font-size:1.25rem;margin-bottom:8px}
+    .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:999px;padding:12px 16px;background:var(--hijau);color:white;font-weight:950;box-shadow:0 10px 22px rgba(15,81,50,.16);width:max-content;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);background:#0b452a}
+    .btn.gold{background:var(--emas);color:#2d2100}
+.feedback{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+    form{padding:22px}
+    .field{display:grid;gap:8px;margin-bottom:14px}
+    .field label{font-weight:950;color:var(--hijau);font-size:.9rem}
+    input,textarea{width:100%;border:1px solid var(--garis);border-radius:16px;padding:13px 14px;font:inherit;background:white;outline:none}
+    input:focus,textarea:focus{border-color:var(--hijau2);box-shadow:0 0 0 4px rgba(20,108,67,.10)}
+    textarea{min-height:120px;resize:vertical}
+    .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+    .stars input{display:none}
+    .stars label{font-size:2rem;color:#d1d5db;cursor:pointer;transition:.15s}
+    .stars label:hover,.stars label:hover~label,.stars input:checked~label{color:var(--emas);transform:scale(1.05)}
+    .feed-list{padding:22px;display:grid;gap:12px;align-content:start;max-height:520px;overflow:auto}
+    .feed{padding:16px;border:1px solid var(--garis);border-radius:18px;background:white}
+    .feed-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .feed-top strong{color:var(--hijau)}
+    .rating{color:var(--emas);font-weight:950;white-space:nowrap}
+    .feed p{color:#334155;line-height:1.5}
+    .date{color:var(--abu);font-size:.78rem;margin-top:10px}
+    .kontak{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .kontak-card{padding:24px;color:white;min-height:178px;position:relative;overflow:hidden;transition:.2s}
+    .kontak-card:hover{transform:translateY(-4px)}
+    .kontak-card:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.15);right:-60px;top:-62px}
+    .wa{background:linear-gradient(135deg,#128c7e,#25d366)}
+    .ig{background:radial-gradient(circle at 20% 110%,#feda75 0 22%,#fa7e1e 32%,#d62976 55%,#962fbf 78%,#4f5bd5 100%)}
+    .map{background:linear-gradient(135deg,var(--hijau),var(--emas))}
+    .big{font-size:2.4rem;margin-bottom:16px;position:relative;z-index:1}
+    .kontak-card h3{font-size:1.3rem;margin-bottom:7px;position:relative;z-index:1}
+    .kontak-card span{display:block;line-height:1.45;color:rgba(255,255,255,.9);font-weight:800;position:relative;z-index:1}
+    footer{text-align:center;color:var(--abu);font-weight:800;padding:36px 0 46px}
+    @media(max-width:980px){
+      .hero,.dashboard,.feedback{grid-template-columns:1fr}
+      .tools,.kontak{grid-template-columns:1fr}
+.nav{align-items:flex-start;flex-direction:column;padding:14px 0}.menu{justify-content:flex-start}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(100% - 22px,1140px)}
+      .hero{padding-top:30px}.nilai{grid-template-columns:1fr}
+      .hero-main,.akses{border-radius:24px}.menu a{font-size:.8rem;padding:9px 10px}.judul{align-items:start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap nav">
+      <a href="#beranda" class="brand">
+        <div class="logo" aria-label="Logo Kabupaten Pringsewu">
+          <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Lambang_Kabupaten_Pringsewu.png" alt="Logo Kabupaten Pringsewu">
+        </div>
+        <div><strong>SPRINT</strong><span>Inspektorat Kabupaten Pringsewu</span></div>
+      </a>
+      <div class="menu">
+        <a href="#dashboard">Dashboard</a><a href="#layanan">Layanan</a><a href="#kritik">Kritik & Saran</a><a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="beranda" class="wrap">
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="badge">Inspektorat Kabupaten Pringsewu</div>
+        <h1>SPRINT</h1>
+        <p class="desc">Sistem Percepatan Respons Tindak Lanjut adalah fasilitas digital konsultasi, pendampingan, dan monitoring tindak lanjut evaluasi SAKIP.</p>
+        <div class="nilai"><span>CEPAT</span><span>AKUNTABEL</span><span>KOLABORATIF</span><span>BERDAMPAK</span></div>
+      </div>
+      <aside class="panel akses">
+        <h2>Akses Cepat</h2>
+        <div class="akses-grid">
+          <a href="https://bit.ly/SPRINTINSPEKTORAT" target="_blank" rel="noopener"><span>Formulir Pendaftaran</span><span>↗</span></a>
+          <a href="https://docs.google.com/spreadsheets/d/12bzHqq4dmnHdNs7HDKaVmvVo36mzpQOUmiPra582_O0/edit?usp=drive_link" target="_blank" rel="noopener"><span>Status Pelayanan</span><span>↗</span></a>
+          <a href="https://drive.google.com/file/d/1fHvkGXHj7TptqFR18LK-g5hCBkPpwE1b/view?usp=drive_link" target="_blank" rel="noopener"><span>Alur Pelayanan</span><span>↗</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="dashboard">
+      <div class="judul"><h2>Persentase Capaian per OPD</h2><span class="mini" id="lastUpdated">Memuat data...</span></div>
+      <div class="dashboard">
+        <div class="card kiri">
+          <div class="metric"><label>Rata-rata Capaian</label><strong id="avgPercent">-</strong></div>
+          <div class="opd-list" id="opdProgressList"><div class="loading">Mengambil data persentase dari spreadsheet...</div></div>
+        </div>
+        <div class="card chart"><canvas id="progressChart" aria-label="Diagram persentase capaian per OPD"></canvas></div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="judul"><h2>Layanan SPRINT</h2></div>
+      <div class="tools">
+        <a class="card tool" href="https://drive.google.com/file/d/1fHvkGXHj7TptqFR18LK-g5hCBkPpwE1b/view?usp=drive_link" target="_blank" rel="noopener"><div><div class="ikon">📋</div><h3>Alur Pelayanan</h3></div><span class="btn gold">Buka Alur ↗</span></a>
+        <a class="card tool" href="https://bit.ly/SPRINTINSPEKTORAT" target="_blank" rel="noopener"><div><div class="ikon">📝</div><h3>Formulir Pendaftaran</h3></div><span class="btn">Daftar ↗</span></a>
+        <a class="card tool" href="https://docs.google.com/spreadsheets/d/12bzHqq4dmnHdNs7HDKaVmvVo36mzpQOUmiPra582_O0/edit?usp=drive_link" target="_blank" rel="noopener"><div><div class="ikon">📊</div><h3>Status Pelayanan</h3></div><span class="btn">Cek Status ↗</span></a>
+      </div>
+    </section>
+
+    <section id="kritik">
+      <div class="judul"><h2>Kritik dan Saran</h2></div>
+      <div class="feedback">
+        <form class="card" id="feedbackForm">
+          <div class="field"><label for="name">Nama</label><input id="name" name="name" type="text" placeholder="Kosongkan jika anonim"></div>
+          <div class="field"><label for="unit">Perangkat Daerah</label><input id="unit" name="unit" type="text" placeholder="Nama OPD"></div>
+          <div class="field"><label>Penilaian</label><div class="stars">
+            <input type="radio" id="star5" name="rating" value="5" checked><label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+          </div></div>
+          <div class="field"><label for="message">Kritik / Saran</label><textarea id="message" name="message" placeholder="Tulis masukan Anda..." required></textarea></div>
+          <button class="btn" type="submit">Kirim Masukan</button>
+        </form>
+        <div class="card feed-list" id="feedbackList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="judul"><h2>Kontak Admin</h2></div>
+      <div class="kontak">
+        <a class="card kontak-card wa" href="https://wa.me/6285382418860" target="_blank" rel="noopener"><div class="big">💬</div><h3>WhatsApp</h3><span>Hubungi admin SPRINT</span></a>
+        <a class="card kontak-card ig" href="https://www.instagram.com/inspektoratkabpringsewu" target="_blank" rel="noopener"><div class="big">📸</div><h3>Instagram</h3><span>@inspektoratkabpringsewu</span></a>
+        <a class="card kontak-card map" href="https://maps.app.goo.gl/FFfBQ7ZbW4WXGGnh6?g_st=ic" target="_blank" rel="noopener"><div class="big">📍</div><h3>Alamat</h3><span>Komplek Perkantoran Pemerintah Daerah Kabupaten Pringsewu</span></a>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> SPRINT - Inspektorat Kabupaten Pringsewu</footer>
+  </main>
+
+  <script>
+    const CONFIG = {
+      spreadsheetId: "1sUBj866HRZDOgSZiERrH4iTTELQhxtREUvfp2sIDwyE",
+      sheetGid: "0"
+    };
+
+    const $ = s => document.querySelector(s);
+    let progressChart;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      $("#year").textContent = new Date().getFullYear();
+      loadProgressData();
+      initFeedback();
+    });
+
+    function safe(v){return String(v ?? "").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))}
+    function num(v){
+      if(v === null || v === undefined) return null;
+      if(typeof v === "number") return v <= 1 ? v*100 : v;
+      const n = Number(String(v).trim().replace(",",".").replace("%","").replace(/[^\d.-]/g,""));
+      if(Number.isNaN(n)) return null;
+      return n <= 1 ? n*100 : n;
+    }
+    function norm(t){return String(t||"").toLowerCase().replace(/[\s_\-./]+/g," ").trim()}
+    function pick(headers,keys){
+      const h=headers.map(norm);
+      for(const k of keys){const i=h.findIndex(x=>x===k); if(i>=0) return i}
+      for(const k of keys){const i=h.findIndex(x=>x.includes(k)); if(i>=0) return i}
+      return -1;
+    }
+    function extract(table){
+      if(!Array.isArray(table)||table.length<2) return [];
+      const headers=table[0].map(String);
+      const iOpd=pick(headers,["opd","nama opd","perangkat daerah","nama perangkat daerah","unit kerja","dinas"]);
+      const iPct=pick(headers,["persentase","persentase capaian","capaian","persen","progres","progress","nilai"]);
+      const oi=iOpd>=0?iOpd:0, pi=iPct>=0?iPct:table[0].length-1;
+      return table.slice(1).map(r=>({opd:String(r[oi]||"").trim(),percent:num(r[pi])}))
+        .filter(r=>r.opd && r.percent!==null)
+        .map(r=>({opd:r.opd,percent:Math.max(0,Math.min(100,Number(r.percent.toFixed(2))))}));
+    }
+    function fetchSheet(){
+      return new Promise((resolve,reject)=>{
+        const cb="sprintSheetCallback_"+Date.now();
+        const script=document.createElement("script");
+        const tq=encodeURIComponent("select *");
+        const url=`https://docs.google.com/spreadsheets/d/${CONFIG.spreadsheetId}/gviz/tq?tqx=responseHandler:${cb};out:json&tq=${tq}&gid=${CONFIG.sheetGid}`;
+        window[cb]=(res)=>{
+          try{
+            const rows=res.table.rows||[], cols=res.table.cols||[];
+            const table=[
+              cols.map((c,i)=>c.label||c.id||`Kolom ${i+1}`),
+              ...rows.map(r=>(r.c||[]).map(c=>c?(c.f ?? c.v ?? ""):""))
+            ];
+            resolve(extract(table));
+          }catch(e){reject(e)}
+          finally{delete window[cb];script.remove()}
+        };
+        script.onerror=()=>{delete window[cb];script.remove();reject(new Error("Gagal membaca spreadsheet"))};
+        script.src=url;
+        document.body.appendChild(script);
+      });
+    }
+    async function loadProgressData(){
+      try{
+        const rows=await fetchSheet();
+        if(!rows.length) throw new Error("Data kosong");
+        renderProgress(rows);
+      }catch(e){
+        $("#opdProgressList").innerHTML='<div class="error">Data belum dapat dimuat otomatis. Pastikan spreadsheet dapat diakses publik dan memiliki kolom nama OPD serta persentase capaian.</div>';
+        $("#lastUpdated").textContent="Data belum termuat";
+        updateChart([],[]);
+      }
+    }
+    function renderProgress(rows){
+      const data=rows.filter(r=>r.opd&&r.percent!==null&&!Number.isNaN(r.percent)).sort((a,b)=>b.percent-a.percent);
+      if(!data.length){
+        $("#avgPercent").textContent="-";
+        $("#opdProgressList").innerHTML='<div class="loading">Belum ada data persentase yang dapat ditampilkan.</div>';
+        $("#lastUpdated").textContent="Belum ada data";
+        updateChart([],[]);
+        return;
+      }
+      const avg=data.reduce((s,r)=>s+r.percent,0)/data.length;
+      $("#avgPercent").textContent=avg.toFixed(1)+"%";
+      $("#lastUpdated").textContent="Diperbarui "+new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+      $("#opdProgressList").innerHTML=data.map(r=>`
+        <div class="opd">
+          <div class="opd-head"><div class="opd-name">${safe(r.opd)}</div><div class="opd-pct">${r.percent.toFixed(1)}%</div></div>
+          <div class="bar"><span style="width:${r.percent}%"></span></div>
+        </div>`).join("");
+      updateChart(data.map(r=>r.opd),data.map(r=>r.percent));
+    }
+    function updateChart(labels,values){
+      const ctx=$("#progressChart");
+      if(progressChart) progressChart.destroy();
+      progressChart=new Chart(ctx,{type:"doughnut",data:{labels,datasets:[{label:"Persentase",data:values,borderWidth:3,borderColor:"#fff",backgroundColor:["#0f5132","#d6a83c","#1f7a4d","#f4d77b","#2f8f5b","#c2932c"]}]},options:{responsive:true,maintainAspectRatio:false,cutout:"62%",plugins:{legend:{position:"bottom",labels:{boxWidth:14,color:"#1f2937",font:{weight:"bold"}}},tooltip:{callbacks:{label:c=>`${c.label}: ${Number(c.raw).toFixed(1)}%`}}}}});
+    }
+    function initFeedback(){
+      const key="sprint_feedback_pringsewu";
+      const form=$("#feedbackForm"), list=$("#feedbackList");
+      const get=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return[]}};
+      const save=x=>localStorage.setItem(key,JSON.stringify(x));
+      const render=()=>{
+        const items=get();
+        if(!items.length){list.innerHTML='<div class="loading">Belum ada kritik dan saran.</div>';return}
+        list.innerHTML=items.slice().reverse().map(i=>`
+          <article class="feed">
+            <div class="feed-top"><strong>${safe(i.name||"Anonim")}</strong><span class="rating">${"★".repeat(i.rating)}${"☆".repeat(5-i.rating)}</span></div>
+            <p>${safe(i.message)}</p>${i.unit?`<div class="date">${safe(i.unit)}</div>`:""}<div class="date">${safe(i.date)}</div>
+          </article>`).join("");
+      };
+      form.addEventListener("submit",e=>{
+        e.preventDefault();
+        const fd=new FormData(form), msg=String(fd.get("message")||"").trim();
+        if(!msg) return;
+        const item={name:String(fd.get("name")||"").trim(),unit:String(fd.get("unit")||"").trim(),rating:Number(fd.get("rating")||5),message:msg,date:new Date().toLocaleString("id-ID",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+        const items=get();items.push(item);save(items);form.reset();$("#star5").checked=true;render();
+      });
+      render();
+    }
+  </script>
+</body>
+</html>
